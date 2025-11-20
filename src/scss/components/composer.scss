@@ -1,0 +1,81 @@
+.composer {
+  background: #f6f7f8;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.2s ease;
+
+  &__input {
+    width: 100%;
+    min-height: 60px;
+    background: #ffffff;
+    border: 1px solid #d4dde1;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 14px;
+    color: #1f2933;
+    resize: vertical;
+    outline: none;
+
+    &::placeholder {
+      color: #9ca3af;
+    }
+
+    &:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__add {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: #2563eb;
+    }
+  }
+
+  &__cancel {
+    background: transparent;
+    color: #374151;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.08);
+    }
+  }
+}
+
+/* появление формы */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

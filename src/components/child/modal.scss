@@ -1,0 +1,177 @@
+/* Modal (BEM) — modal.scss */
+/* Reset small */
+.edit-popup,
+.edit-popup * {
+	box-sizing: border-box;
+}
+
+/* Корень модалки: full-screen overlay */
+.edit-popup {
+	position: fixed;
+	inset: 0; /* top:0; right:0; bottom:0; left:0; */
+	display: none; /* скрываем по умолчанию; показываем через модификатор --open */
+	align-items: center;
+	justify-content: center;
+	z-index: 1200;
+	pointer-events: none;
+}
+
+/* Показать модалку */
+.edit-popup--open {
+	display: flex;
+	pointer-events: auto;
+}
+
+/* Фон (подложка) */
+.edit-popup__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(10, 14, 20, 0.5);
+	backdrop-filter: blur(3px);
+	transition: opacity 180ms ease;
+	opacity: 1;
+}
+
+/* Панель модалки */
+.edit-popup__panel {
+	position: relative;
+	width: 100%;
+	max-width: 520px;
+	margin: 24px;
+	background: #ffffff;
+	border-radius: 10px;
+	padding: 18px;
+	box-shadow: 0 18px 40px rgba(2, 6, 23, 0.28);
+	transform: translateY(6px) scale(0.995);
+	opacity: 0;
+	transition: transform 180ms ease, opacity 180ms ease;
+	z-index: 1210;
+	pointer-events: auto;
+}
+
+/* Когда открыт — делаем панель видимой (через модификатор на корне) */
+.edit-popup--open .edit-popup__panel {
+	transform: translateY(0) scale(1);
+	opacity: 1;
+}
+
+/* Заголовок */
+.edit-popup__heading {
+	margin: 0 0 12px 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: #0f1720;
+}
+
+/* Форма */
+.edit-popup__form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+/* Поля */
+.edit-popup__label {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 13px;
+	color: #374151;
+}
+
+.edit-popup__label-text {
+	font-weight: 500;
+}
+
+.edit-popup__input,
+.edit-popup__textarea {
+	width: 100%;
+	padding: 10px 12px;
+	border-radius: 8px;
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	background: #fbfdff;
+	font-size: 14px;
+	color: #0f1720;
+	transition: box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.edit-popup__input:focus,
+.edit-popup__textarea:focus {
+	outline: none;
+	border-color: rgba(59, 130, 246, 0.9);
+	box-shadow: 0 8px 24px rgba(59, 130, 246, 0.1);
+}
+
+/* Контейнер кнопок */
+.edit-popup__controls {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+	margin-top: 6px;
+}
+
+/* Кнопки */
+.edit-popup__btn {
+	padding: 8px 12px;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	background: transparent;
+	cursor: pointer;
+	font-weight: 600;
+	font-size: 14px;
+	transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.edit-popup__btn--save {
+	background: #0f1720;
+	color: #ffffff;
+	border-color: rgba(0, 0, 0, 0.06);
+}
+
+.edit-popup__btn--save:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 30px rgba(2, 6, 23, 0.12);
+}
+
+.edit-popup__btn--cancel {
+	background: transparent;
+	color: #374151;
+}
+
+/* Кнопка закрытия (крестик) */
+.edit-popup__close {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	border: none;
+	background: transparent;
+	font-size: 16px;
+	cursor: pointer;
+	color: #374151;
+}
+
+.edit-popup__close:hover {
+	background: rgba(0, 0, 0, 0.04);
+}
+
+/* Ошибки / подсказки в форме */
+.edit-popup__error {
+	font-size: 13px;
+	color: #b91c1c;
+	margin-top: -6px;
+}
+
+/* Небольшая адаптивность */
+@media (max-width: 520px) {
+	.edit-popup__panel {
+		padding: 14px;
+		border-radius: 8px;
+		margin: 12px;
+	}
+	.edit-popup__heading {
+		font-size: 16px;
+	}
+}

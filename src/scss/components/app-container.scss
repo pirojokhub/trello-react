@@ -1,0 +1,23 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: "Inter", sans-serif;
+}
+body {
+	// background: #000;
+	background-image: url("../../img/6185893.jpg");
+}
+.app {
+	max-width: 1140px;
+	margin: 0 auto;
+	padding: 20px;
+	box-sizing: border-box;
+	color: aliceblue;
+}
+
+.container {
+	max-width: 1140px;
+	margin: 0 auto;
+	padding: 0 15px;
+}

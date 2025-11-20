@@ -1,0 +1,9 @@
+.board {
+	&__inner {
+		display: flex;
+		gap: 18px;
+		align-items: flex-start;
+		overflow-x: auto;
+		padding-bottom: 12px;
+	}
+}
